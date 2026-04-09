@@ -1,134 +1,171 @@
-# Real-Time Weather Data Pipeline
+# Real-Time Weather Data Pipeline ☁️🌡️
 
-Weather data pipeline using Apache Airflow and Streamlit - fetches weather data for 20 cities in India every 5 minutes and displays it on an interactive map.
+> Automated weather data collection and visualization for 28 Indian cities using Apache Airflow and Streamlit
 
-## What It Does
+---
 
-- Fetches weather data from OpenWeatherMap API every 5 minutes using Airflow
-- Exports data to CSV file
-- Displays interactive map with temperature markers using Streamlit
+## 📺 What This Does
+
+- 🔄 **Automatically fetches** weather data every 5 minutes using Apache Airflow
+- 🗺️ **Displays real-time data** on an interactive map with Streamlit
+- 🌡️ **Monitors 28 Indian cities** with temperature, humidity, wind speed, etc.
+- ☁️ **Runs in the cloud** using GitHub Codespaces (no local setup!)
+- 📊 **Exports data** to CSV for analysis
+
+---
+
+## ⚡ Quick Start (5 Minutes)
+
+### Prerequisites
+- GitHub account (free)
+- Web browser
+- That's it! No installation needed!
+
+### 🚀 Steps to Run
+
+#### 1. Fork or Clone This Repository
+Click the "Fork" button at the top right, or clone directly.
+
+#### 2. Open in GitHub Codespaces
+
+1. Click the green **"Code"** button on GitHub
+2. Select the **"Codespaces"** tab
+3. Click **"Create codespace on main"**
+4. Wait 2-3 minutes while everything sets up automatically
+
+#### 3. Start All Services
+
+Once Codespaces opens (you'll see VS Code in your browser), run in the terminal:
+
+\`\`\`bash
+./start_codespaces.sh
+\`\`\`
+
+This single command will:
+- ✅ Initialize Airflow database
+- ✅ Create admin user (username: \`admin\`, password: \`admin\`)
+- ✅ Start Airflow webserver (port 8080)
+- ✅ Start Airflow scheduler
+- ✅ Fetch initial weather data
+- ✅ Start Streamlit dashboard (port 7751)
+
+#### 4. Access Your Dashboards
+
+Look for **port forwarding notifications** in the bottom-right corner, or:
+
+1. Click the **"PORTS"** tab at the bottom of VS Code
+2. Find ports **8080** and **7751**
+3. Click the **globe icon** next to each port
+
+**Airflow UI** (Port 8080):
+- Login: \`admin\` / \`admin\`
+- Find DAG: \`dag_weather_update_v2\`
+- Toggle it ON (unpause) and trigger it manually
+
+**Streamlit Dashboard** (Port 7751):
+- Interactive map with temperature markers
 - Auto-refreshes every 5 seconds
 
-## Prerequisites
+---
 
-- Python 3.8-3.11 (recommended)
-- **No API key required!** (Using Open-Meteo free API)
-
-## Quick Start Options
-
-### ⭐ Option 1: GitHub Codespaces (Recommended)
-
-**Easiest way to run this project with full Airflow support!**
-
-1. Click the green "Code" button on GitHub
-2. Select "Codespaces" tab
-3. Click "Create codespace on main"
-4. Wait 2-3 minutes for automatic setup
-5. Run: `./start_codespaces.sh`
-6. Access Airflow (port 8080) and Streamlit (port 7751) via port forwarding
-
-✅ No installation needed  
-✅ Works on any device with a browser  
-✅ Free 120 hours/month  
-✅ Full Linux environment  
-
-See [CODESPACES_SETUP.md](CODESPACES_SETUP.md) for detailed instructions.
-
-### Option 2: Windows Local Setup
-
-**Note:** Airflow has limited Windows support. Streamlit works perfectly, but Airflow scheduler may have issues.
-
-## Setup & Run
-
-### 1. Run Setup Script
-
-```bash
-setup_project.bat
-```
-
-This will:
-- Create virtual environment
-- Install Apache Airflow and dependencies
-- Initialize Airflow database
-- Create admin user (username: admin, password: admin)
-
-### 2. Config File Created
-
-The config file has been automatically created for you!
-- Using **Open-Meteo API** (completely free, no API key needed)
-- File: `config\config.cfg` ✅ Already created!
-
-### 3. Start Services 
- 
-Open two Command Prompt windows :
-
-**Terminal 1 - Start Airflow:**
-```bash
-start_airflow.bat
-```
-- Access: http://localhost:8080
-- Login: admin / admin
-- Enable DAG `dag_weather_update_v2` and trigger it
-
-**Terminal 2 - Start Streamlit:**
-```bash
-start_streamlit.bat
-```
-- Access: http://localhost:7751
-
-## Project Structure
-
-```
-real_time_weather_data/
-├── setup_project.bat       # Run this first
-├── start_airflow.bat       # Start Airflow
-├── start_streamlit.bat     # Start Streamlit
-├── requirements.txt        # Dependencies
-├── venv/                   # Virtual environment
-├── app/
-│   └── app.py             # Streamlit application
-├── config/
-│   ├── config.cfg         # Your API key (create this)
-│   └── data/
-│       └── top_20_cities_india.csv
-└── dags/
-    ├── weather_data_dag.py    # Airflow DAG
-    ├── weather_etl.py         # ETL logic
-    ├── weather.csv            # Generated data
-    └── metadata.json          # Generated metadata
-```
-
-## Troubleshooting
-
-| Problem | Solution |
-|---------|----------|
-| "Virtual environment not found" | Run `setup_project.bat` first |
-| DAG not showing | Refresh Airflow UI |
-| "Config file not found" | Create `config/config.cfg` with API key |
-| No data in Streamlit | Trigger DAG manually in Airflow UI |
-| Port in use | Change port in `.bat` files or kill process |
-
-## Configuration
+## 🔧 Customization
 
 ### Change Update Frequency
 
-Edit `dags/weather_data_dag.py`:
-```python
+Edit \`dags/weather_data_dag.py\`:
+
+\`\`\`python
 schedule_interval="*/10 * * * *"  # Every 10 minutes
-```
+\`\`\`
 
 ### Add More Cities
 
-Edit `config/data/top_20_cities_india.csv` and add rows with city name, latitude, longitude.
+Edit \`config/data/top_20_cities_india.csv\`:
 
-## Technologies
+\`\`\`csv
+City,Latitude,Longitude
+Goa,15.2993,74.1240
+\`\`\`
 
-- Apache Airflow 2.10.3 - Workflow orchestration
-- Streamlit - Web interface
-- Folium - Interactive maps
-- Pandas - Data processing
-- Open-Meteo API - Free weather data (no API key required)
+---
 
-## License
+## 🛠️ Manual Commands
+
+\`\`\`bash
+# Fetch weather data manually
+python run_etl.py
+
+# Stop all services
+pkill -f 'airflow|streamlit'
+
+# Restart everything
+./start_codespaces.sh
+
+# View latest data
+cat dags/weather.csv
+\`\`\`
+
+---
+
+## 🐛 Troubleshooting
+
+### Port Not Showing?
+
+1. Click **"PORTS"** tab at the bottom of VS Code
+2. Click **"Forward a Port"**
+3. Enter port: \`8080\` or \`7751\`
+
+### Airflow Login Not Working?
+
+- Username: \`admin\`, Password: \`admin\`
+- If "Bad Request" error: Run \`pkill -f airflow && ./start_codespaces.sh\`
+
+### No Data in Streamlit?
+
+1. Trigger the DAG manually in Airflow UI
+2. Or run: \`python run_etl.py\`
+
+---
+
+## 📊 Technologies
+
+| Component | Technology | Purpose |
+|-----------|-----------|---------|
+| **Orchestration** | Apache Airflow 2.10.3 | Workflow scheduling & monitoring |
+| **Visualization** | Streamlit | Interactive web dashboard |
+| **Data Processing** | Pandas | Data transformation |
+| **Mapping** | Folium | Interactive map rendering |
+| **API** | Open-Meteo | Free weather data source |
+| **Language** | Python 3.11 | Core programming |
+| **Deployment** | GitHub Codespaces | Cloud dev environment |
+
+---
+
+## 📚 Documentation
+
+- **[SUMMARY.md](SUMMARY.md)** - Complete technical deep-dive, architecture, and interview Q&A
+- **[CODESPACES_SETUP.md](CODESPACES_SETUP.md)** - Detailed Codespaces setup guide
+- **[DEPLOYMENT_OPTIONS.md](DEPLOYMENT_OPTIONS.md)** - Deployment options comparison
+
+---
+
+## 🌟 Features
+
+✅ **No API Key Required** - Uses free Open-Meteo API  
+✅ **Zero Local Setup** - Runs entirely in GitHub Codespaces  
+✅ **Automatic Scheduling** - Airflow fetches data every 5 minutes  
+✅ **Real-Time Visualization** - Interactive map with live updates  
+✅ **Production-Ready** - Proper error handling and logging  
+✅ **Scalable** - Easy to add more cities or features  
+
+---
+
+## 📝 License
 
 Apache License 2.0
+
+---
+
+**Built with ❤️ using Apache Airflow, Streamlit, and GitHub Codespaces**
+
+*Perfect for learning data engineering, building portfolios, and real-time data visualization!*
