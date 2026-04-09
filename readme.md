@@ -34,9 +34,9 @@ The config file has been automatically created for you!
 - Using **Open-Meteo API** (completely free, no API key needed)
 - File: `config\config.cfg` ✅ Already created!
 
-### 3. Start Services
-
-Open two Command Prompt windows:
+### 3. Start Services 
+ 
+Open two Command Prompt windows :
 
 **Terminal 1 - Start Airflow:**
 ```bash
