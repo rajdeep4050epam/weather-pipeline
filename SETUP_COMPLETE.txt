@@ -1,0 +1,68 @@
+========================================
+✅ SETUP COMPLETE!
+========================================
+
+Virtual Environment: READY
+- Location: ./venv/
+- Python: 3.12.5
+
+Dependencies Installed:
+- Apache Airflow 2.10.3
+- Pandas 3.0.2
+- Streamlit 1.56.0
+- Folium, Branca, etc.
+
+Airflow Initialized:
+- Database: airflow.db (SQLite)
+- Admin User: admin / admin
+- AIRFLOW_HOME: Current directory
+
+========================================
+NEXT STEPS:
+========================================
+
+1. ADD YOUR API KEY:
+   - Copy: config\config_example.txt → config\config.cfg
+   - Edit config\config.cfg and add your OpenWeatherMap API key
+   - Get free key: https://openweathermap.org/api
+
+2. START AIRFLOW:
+   - Run: start_airflow.bat
+   - Access: http://localhost:8080
+   - Login: admin / admin
+   - Enable DAG: dag_weather_update_v2
+   - Trigger it once manually
+
+3. START STREAMLIT:
+   - Run: start_streamlit.bat (in new terminal)
+   - Access: http://localhost:7751
+   - See your weather map!
+
+========================================
+IMPORTANT NOTES:
+========================================
+
+- Windows Warning: Airflow shows warnings about Windows support
+  but it WILL WORK for this project
+
+- First Run: May take 1-2 minutes to start
+
+- Both services must be running:
+  Terminal 1: Airflow (start_airflow.bat)
+  Terminal 2: Streamlit (start_streamlit.bat)
+
+========================================
+TROUBLESHOOTING:
+========================================
+
+If DAG doesn't appear:
+- Make sure AIRFLOW_HOME is set (automatic in scripts)
+- Refresh Airflow UI
+
+If Streamlit shows "No data":
+- Trigger DAG manually in Airflow UI
+- Wait for it to complete (green status)
+
+========================================
+Setup completed: April 9, 2026
+========================================

@@ -1,0 +1,16 @@
+# Apache Airflow
+apache-airflow==2.10.3
+
+# DAG dependencies
+pandas>=2.0.0
+requests>=2.31.0
+
+# Streamlit app dependencies
+streamlit>=1.28.0
+streamlit-folium>=0.15.0
+streamlit-autorefresh>=1.0.1
+folium>=0.15.0
+branca>=0.6.0
+
+# Additional utilities
+pendulum>=2.1.2

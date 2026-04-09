@@ -1,0 +1,36 @@
+{
+  "name": "Real-Time Weather Data Pipeline",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      }
+    }
+  },
+
+  "forwardPorts": [8080, 7751],
+  "portsAttributes": {
+    "8080": {
+      "label": "Airflow Web UI",
+      "onAutoForward": "notify"
+    },
+    "7751": {
+      "label": "Streamlit Dashboard",
+      "onAutoForward": "openPreview"
+    }
+  },
+
+  "postCreateCommand": "pip install -r requirements.txt && pip install apache-airflow==2.10.3",
+
+  "remoteUser": "vscode"
+}
