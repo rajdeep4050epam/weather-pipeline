@@ -14,6 +14,30 @@ Weather data pipeline using Apache Airflow and Streamlit - fetches weather data 
 - Python 3.8-3.11 (recommended)
 - **No API key required!** (Using Open-Meteo free API)
 
+## Quick Start Options
+
+### ⭐ Option 1: GitHub Codespaces (Recommended)
+
+**Easiest way to run this project with full Airflow support!**
+
+1. Click the green "Code" button on GitHub
+2. Select "Codespaces" tab
+3. Click "Create codespace on main"
+4. Wait 2-3 minutes for automatic setup
+5. Run: `./start_codespaces.sh`
+6. Access Airflow (port 8080) and Streamlit (port 7751) via port forwarding
+
+✅ No installation needed  
+✅ Works on any device with a browser  
+✅ Free 120 hours/month  
+✅ Full Linux environment  
+
+See [CODESPACES_SETUP.md](CODESPACES_SETUP.md) for detailed instructions.
+
+### Option 2: Windows Local Setup
+
+**Note:** Airflow has limited Windows support. Streamlit works perfectly, but Airflow scheduler may have issues.
+
 ## Setup & Run
 
 ### 1. Run Setup Script

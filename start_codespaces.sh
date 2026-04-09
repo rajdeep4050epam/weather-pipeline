@@ -10,6 +10,32 @@ echo ""
 export AIRFLOW_HOME=$(pwd)
 echo "✓ AIRFLOW_HOME set to: $AIRFLOW_HOME"
 
+# Create webserver config for Codespaces (fixes CSRF issue)
+echo ""
+echo "Creating Airflow webserver configuration..."
+cat > webserver_config.py << 'EOF'
+import os
+from airflow import configuration as conf
+from flask_appbuilder.security.manager import AUTH_DB
+
+basedir = os.path.abspath(os.path.dirname(__file__))
+
+# Disable CSRF protection for GitHub Codespaces
+WTF_CSRF_ENABLED = False
+WTF_CSRF_TIME_LIMIT = None
+
+AUTH_TYPE = AUTH_DB
+AUTH_ROLE_ADMIN = 'Admin'
+AUTH_USER_REGISTRATION = True
+AUTH_USER_REGISTRATION_ROLE = "Public"
+
+# Allow iframes and disable host checking for Codespaces
+SESSION_COOKIE_SAMESITE = None
+SESSION_COOKIE_SECURE = False
+SESSION_COOKIE_HTTPONLY = True
+EOF
+echo "✓ Webserver config created"
+
 # Initialize Airflow database
 if [ ! -f "airflow.db" ]; then
     echo ""

@@ -46,7 +46,8 @@ Codespaces will show port forwarding notifications:
 ✅ Python 3.11 environment
 ✅ All dependencies installed
 ✅ Airflow database initialized
-✅ Admin user created
+✅ Admin user created (username: admin, password: admin)
+✅ Airflow webserver config (fixes CSRF issues in Codespaces)
 ✅ Ports forwarded to your browser
 ✅ VS Code with Python extensions
 
@@ -90,9 +91,41 @@ pkill -f 'airflow|streamlit'
 - **Storage:** 15 GB per codespace
 - **Timeout:** Stops after 30 minutes of inactivity (saves resources)
 
+## Troubleshooting
+
+### "Bad Request - The referrer does not match the host"
+
+This is fixed automatically by the startup script which creates a `webserver_config.py` file with CSRF protection disabled for Codespaces. If you still see this error:
+
+1. Make sure you ran `./start_codespaces.sh`
+2. Verify `webserver_config.py` exists in your directory
+3. Restart Airflow: `pkill -f airflow && ./start_codespaces.sh`
+
+### Ports Not Showing
+
+If you don't see port notifications:
+1. Click the "PORTS" tab at the bottom of VS Code
+2. Find ports 8080 and 7751
+3. Click the globe icon next to each port to open in browser
+
+### Services Not Starting
+
+If services fail to start:
+```bash
+# Check what's running
+ps aux | grep -E 'airflow|streamlit'
+
+# Stop all services
+pkill -f 'airflow|streamlit'
+
+# Restart
+./start_codespaces.sh
+```
+
 ## Tips
 
 1. **Stop codespace when not using** - Saves your free hours
 2. **2-core is enough** for this project
 3. **Codespaces auto-saves** - No need to commit constantly
 4. **Use for development** - Doesn't consume your PC resources
+5. **CSRF is disabled** - This is safe for development but not for production
